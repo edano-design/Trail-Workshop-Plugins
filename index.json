@@ -1,0 +1,92 @@
+{
+  "api": 1,
+  "plugins": [
+    {
+      "id": "ext-drift",
+      "name": "漂浮快讯",
+      "caption": "沿窗口边缘反弹，悬停阅读。",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "file": "Drift.twplugin",
+          "sha256": "2562715d0ba5872cd75383149c1bff787e7c657f00f6a84004533efb6ba92120"
+        }
+      ]
+    },
+    {
+      "id": "ext-evening",
+      "name": "晚报",
+      "caption": "支持展开晚报内页，新增可编辑的报尾署名。",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "file": "EveningNews-1.1.0.twplugin",
+          "sha256": "9d4d9d36f57a88e4cea855fce752d870b58d54ce1ecd8990e6cb630cd73800ed"
+        },
+        {
+          "version": "1.0.0",
+          "file": "EveningNews.twplugin",
+          "sha256": "4ef1b6a721b6326109c6195ac8f188d538608f51f61778787735018343a23f66"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "音乐播放器",
+      "caption": "编排原声带，在真实页面里设计播放器。",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "file": "music-1.0.0.json",
+          "sha256": "3899e2d6dd450839310ce1b64dbe85ce21fbfa7e79c0817599d68eb4ccecffdd"
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "名词注释",
+      "caption": "选中题干或选项中的文字，写下玩家可以展开阅读的注释。",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "file": "notes-1.1.0.json",
+          "sha256": "e7102b48ac7db5d7bb4ae30767ae762d04fe767595948229105c84af6b4d13b6"
+        },
+        {
+          "version": "1.0.0",
+          "file": "notes-1.0.0.json",
+          "sha256": "eeff29c839186a0f7b3a16104dec867f15cdd138e7c7df76c72f9448e1ebdb60"
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "name": "剧情进度",
+      "caption": "在题面上显示当前槽位的进度。跨槽时直接抵达目标刻度。",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "file": "progress-1.1.0.json",
+          "sha256": "480146a28b6bfaded6bd0cbe66bb6c9b7e709fde891f6b95e1ba11434831d503"
+        },
+        {
+          "version": "1.0.0",
+          "file": "progress-1.0.0.json",
+          "sha256": "931e28a3b7f8a09f945fcf7a8e6e12d9f4da4c125d322a2783c6ab056dcda33a"
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "name": "题面排印",
+      "caption": "分别调整题干和选项的字号、行距与对齐方式。",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "file": "type-1.0.0.json",
+          "sha256": "fa6b45a849cfc211bfcdf93d7a2bcbd3dfc50290b3ab5cde407d367dd4f08047"
+        }
+      ]
+    }
+  ]
+}

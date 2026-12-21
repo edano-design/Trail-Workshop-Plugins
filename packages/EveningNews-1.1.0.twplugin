@@ -1,0 +1,112 @@
+{
+  "api": 1,
+  "id": "ext-evening",
+  "version": "1.1.0",
+  "name": "晚报",
+  "caption": "支持展开晚报内页，新增可编辑的报尾署名。",
+  "box": {
+    "x": -12,
+    "y": 12,
+    "w": 204,
+    "h": 108,
+    "anchor": "top",
+    "bg": "#fff7df",
+    "ink": "#29221c",
+    "layer": 18,
+    "radius": 4
+  },
+  "stages": [
+    "question"
+  ],
+  "parts": [
+    {
+      "id": "mast",
+      "label": "报名",
+      "kind": "text",
+      "value": "都 市 晚 報",
+      "x": 10,
+      "y": 9,
+      "w": 184,
+      "h": 36,
+      "size": 23,
+      "group": "报头",
+      "serif": true,
+      "align": "center",
+      "bold": true
+    },
+    {
+      "id": "issue",
+      "label": "刊号",
+      "kind": "text",
+      "value": "政治版   /   第 {{slot}} 期",
+      "x": 10,
+      "y": 48,
+      "w": 184,
+      "h": 17,
+      "size": 10,
+      "group": "报头",
+      "serif": true,
+      "align": "center",
+      "color": "#a64b36"
+    },
+    {
+      "id": "photo",
+      "label": "头图",
+      "kind": "image",
+      "value": "",
+      "x": 12,
+      "y": 115,
+      "w": 180,
+      "h": 82,
+      "size": 12,
+      "group": "头版",
+      "serif": true,
+      "fold": true
+    },
+    {
+      "id": "headline",
+      "label": "头条",
+      "kind": "text",
+      "value": "{{leader}} 的下一步",
+      "x": 13,
+      "y": 66,
+      "w": 178,
+      "h": 39,
+      "size": 15,
+      "group": "头版",
+      "serif": true,
+      "bold": true
+    },
+    {
+      "id": "story",
+      "label": "内页",
+      "kind": "paragraph",
+      "value": "议会休会前的最后一场记者会，将于今晚举行。",
+      "x": 12,
+      "y": 205,
+      "w": 180,
+      "h": 86,
+      "size": 14,
+      "group": "头版",
+      "serif": true,
+      "fold": true
+    },
+    {
+      "id": "credit",
+      "kind": "text",
+      "label": "署名",
+      "value": "本报编辑部",
+      "x": 12,
+      "y": 300,
+      "w": 180,
+      "h": 20,
+      "size": 12,
+      "fold": true,
+      "align": "right",
+      "serif": true,
+      "group": "内页",
+      "color": "#a64b36"
+    }
+  ],
+  "minWorkshop": "0.7.2"
+}

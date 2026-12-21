@@ -1,0 +1,10 @@
+{
+  "api": 1, "id": "ext-drift", "version": "1.0.0", "minWorkshop": "0.7.3.1",
+  "name": "漂浮快讯", "caption": "沿窗口边缘反弹，悬停阅读。",
+  "box": {"anchor":"page","x":28,"y":80,"w":194,"h":76,"bg":"#182539","ink":"#fff8e7","radius":10,"layer":38,"drift":84},
+  "stages": ["question"],
+  "parts": [
+    {"id":"tag","kind":"text","label":"栏目","value":"●  NEWS   /   速報","x":14,"y":11,"w":166,"h":19,"size":12,"bold":true,"color":"#f5b66a"},
+    {"id":"story","kind":"text","label":"快讯","value":"选举日临近","x":14,"y":34,"w":166,"h":32,"size":19,"serif":true}
+  ]
+}
