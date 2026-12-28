@@ -75,18 +75,6 @@
           "sha256": "931e28a3b7f8a09f945fcf7a8e6e12d9f4da4c125d322a2783c6ab056dcda33a"
         }
       ]
-    },
-    {
-      "id": "type",
-      "name": "题面排印",
-      "caption": "分别调整题干和选项的字号、行距与对齐方式。",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "file": "type-1.0.0.json",
-          "sha256": "fa6b45a849cfc211bfcdf93d7a2bcbd3dfc50290b3ab5cde407d367dd4f08047"
-        }
-      ]
     }
   ]
 }
