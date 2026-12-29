@@ -33,8 +33,13 @@
     {
       "id": "ext-nhk-eew",
       "name": "NHK 緊急地震速報",
-      "caption": "进入题目时重现 NHK 风格的紧急地震速报。数据取自气象厅官方发表事例；安装后请在「入场」为题目指定一条，或按日期范围随机播放。",
+      "caption": "进入题目时，在答题区域重现 NHK 紧急地震速报：蓝底黄字、分县地图、警报地区和震源 ×。约7秒或点击即消失；可在编辑器里按日期选一条固定播，或设日期范围随机播。",
       "versions": [
+        {
+          "version": "2.0.0",
+          "file": "NHKEew-2.0.0.twplugin",
+          "sha256": "c3cf9ca0f9cfc2c77391b34693dd39f471fd706cedde57f2e8c898390edf7603"
+        },
         {
           "version": "1.0.0",
           "file": "NHKEew-1.0.0.twplugin",
