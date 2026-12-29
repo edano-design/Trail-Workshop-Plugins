@@ -31,6 +31,18 @@
       ]
     },
     {
+      "id": "ext-nhk-eew",
+      "name": "NHK 緊急地震速報",
+      "caption": "进入题目时重现 NHK 风格的紧急地震速报。数据取自气象厅官方发表事例；安装后请在「入场」为题目指定一条，或按日期范围随机播放。",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "file": "NHKEew-1.0.0.twplugin",
+          "sha256": "24750963bbe095c41d0acf3b9de51ba8b5a180d7f00223660ab56408cd3b6b1f"
+        }
+      ]
+    },
+    {
       "id": "music",
       "name": "音乐播放器",
       "caption": "编排原声带，在真实页面里设计播放器。",

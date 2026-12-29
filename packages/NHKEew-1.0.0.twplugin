@@ -1,0 +1,250 @@
+{
+  "api": 1,
+  "id": "ext-nhk-eew",
+  "version": "1.0.0",
+  "minWorkshop": "0.9.1",
+  "name": "NHK 緊急地震速報",
+  "caption": "进入题目时重现 NHK 风格的紧急地震速报。数据取自气象厅官方发表事例；安装后请在「入场」为题目指定一条，或按日期范围随机播放。",
+  "stages": [
+    "question"
+  ],
+  "ui": {
+    "tables": [],
+    "broadcast": {
+      "source": "jma-eew-history",
+      "variants": [
+        {
+          "id": "era-2008",
+          "label": "Era I · 2008–2010.8 · 下半屏速报",
+          "from": "2008-01-01",
+          "to": "2010-08-19",
+          "sequence": [
+            {
+              "edge": "bottom",
+              "skin": "night",
+              "ms": 60000,
+              "children": [
+                {
+                  "kind": "row",
+                  "children": [
+                    {
+                      "kind": "badge",
+                      "field": "alertTag"
+                    }
+                  ]
+                },
+                {
+                  "kind": "title",
+                  "field": "headline"
+                },
+                {
+                  "kind": "card",
+                  "children": [
+                    {
+                      "kind": "caption",
+                      "text": "強い揺れが予想される地域"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "regions"
+                    }
+                  ]
+                },
+                {
+                  "kind": "row",
+                  "children": [
+                    {
+                      "kind": "caption",
+                      "text": "震央"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "epicenter"
+                    },
+                    {
+                      "kind": "caption",
+                      "text": "M"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "magnitude"
+                    },
+                    {
+                      "kind": "caption",
+                      "text": "最大震度"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "maxIntensity"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "era-2010",
+          "label": "Era II · 2010.8–2011.3 · 顶部文字スーパー → 下半屏",
+          "from": "2010-08-20",
+          "to": "2011-03-10",
+          "sequence": [
+            {
+              "edge": "top",
+              "skin": "alert",
+              "ms": 7000,
+              "children": [
+                {
+                  "kind": "title",
+                  "text": "緊急地震速報"
+                }
+              ]
+            },
+            {
+              "edge": "bottom",
+              "skin": "night",
+              "ms": 60000,
+              "children": [
+                {
+                  "kind": "row",
+                  "children": [
+                    {
+                      "kind": "badge",
+                      "field": "alertTag"
+                    }
+                  ]
+                },
+                {
+                  "kind": "title",
+                  "field": "headline"
+                },
+                {
+                  "kind": "card",
+                  "children": [
+                    {
+                      "kind": "caption",
+                      "text": "強い揺れが予想される地域"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "regions"
+                    }
+                  ]
+                },
+                {
+                  "kind": "row",
+                  "children": [
+                    {
+                      "kind": "caption",
+                      "text": "震央"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "epicenter"
+                    },
+                    {
+                      "kind": "caption",
+                      "text": "M"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "magnitude"
+                    },
+                    {
+                      "kind": "caption",
+                      "text": "最大震度"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "maxIntensity"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "era-2011",
+          "label": "Era III · 2011.3.11 以后 · 震災后（沿用顶部文字スーパー → 下半屏）",
+          "from": "2011-03-11",
+          "sequence": [
+            {
+              "edge": "top",
+              "skin": "alert",
+              "ms": 7000,
+              "children": [
+                {
+                  "kind": "title",
+                  "text": "緊急地震速報"
+                }
+              ]
+            },
+            {
+              "edge": "bottom",
+              "skin": "night",
+              "ms": 60000,
+              "children": [
+                {
+                  "kind": "row",
+                  "children": [
+                    {
+                      "kind": "badge",
+                      "field": "alertTag"
+                    }
+                  ]
+                },
+                {
+                  "kind": "title",
+                  "field": "headline"
+                },
+                {
+                  "kind": "card",
+                  "children": [
+                    {
+                      "kind": "caption",
+                      "text": "強い揺れが予想される地域"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "regions"
+                    }
+                  ]
+                },
+                {
+                  "kind": "row",
+                  "children": [
+                    {
+                      "kind": "caption",
+                      "text": "震央"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "epicenter"
+                    },
+                    {
+                      "kind": "caption",
+                      "text": "M"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "magnitude"
+                    },
+                    {
+                      "kind": "caption",
+                      "text": "最大震度"
+                    },
+                    {
+                      "kind": "text",
+                      "field": "maxIntensity"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
