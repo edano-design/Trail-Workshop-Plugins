@@ -1,0 +1,51 @@
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import vm from 'node:vm'
+const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
+const packageText=read('../packages/NHKEew-2.1.0.twplugin')
+const plugin=JSON.parse(packageText)
+const entry=JSON.parse(read('../index.json')).plugins.find(p=>p.id===plugin.id).versions[0]
+assert.equal(entry.version,plugin.version)
+assert.equal(entry.sha256,createHash('sha256').update(packageText).digest('hex'))
+const previous=JSON.parse(read('../packages/NHKEew-2.0.0.twplugin'))
+const old=JSON.parse(previous.component.game.match(/var EVENTS=(\[.*?\]);/)[1])
+const context={DATA:JSON.parse(read('events.json'))}
+const game=read('game.js')
+vm.runInNewContext(read('rules.js')+'\n'+game.slice(0,game.indexOf('const sound='))+
+  '\nglobalThis.api={reports,encode,decode,series,soundCue}',context)
+const {reports,encode,decode,series,soundCue}=context.api
+for(const e of reports){
+  const r=decode(JSON.stringify([{slot:1,mode:'fixed',event:e.id}]))
+  assert.equal(series(decode(encode(r))[0])[0].id,e.id)
+  assert.ok(e.areas.length&&e.areas.every(i=>i>=0&&i<47))
+}
+for(const e of old){
+  const r=decode(JSON.stringify([{slot:1,event:e.i,mode:'fixed'}]))
+  assert.equal(series(r[0])[0].id,e.i.slice(-14))
+}
+const random='[{"slot":1,"mode":"random","from":"2024-01-01","to":"2024-01-01"}]'
+assert.equal(encode(decode(random)),'Q1 2024-01-01~2024-01-01')
+assert.equal(series(decode(random)[0]).length,12)
+const all=series(decode('Q2 2007-10-01~2026-12-31')[0])
+assert.equal(all.length,341)
+assert.ok(all.every((e,i)=>!i||all[i-1].stamp<=e.stamp))
+for(const s of ['[','Q0 2011-03-11','Q1 2023-02-29','Q3 2020-01-02~2019-01-01','Q1 2011-03-11; Q1 2011-03-11','Q9 2011-03-11 14:46#5'])
+  assert.equal(decode(s),null)
+assert.equal(series(decode('Q1 2007-11-01')[0]).length,0)
+let played=0,paused=0
+const track={play(){played++},pause(){paused++}}
+const resolve=ref=>{assert.equal(ref,'library-id');return track}
+const tick=()=>new Promise(resolve=>setImmediate(resolve))
+soundCue(resolve,'library-id',3)
+await tick()
+track.onended();track.onended();track.onended()
+assert.equal(played,3);assert.equal(paused,1);assert.equal(track.onended,null)
+const stop=soundCue(resolve,'library-id',4)
+await tick()
+stop()
+assert.equal(played,4);assert.equal(track.onended,null);assert.equal(track.currentTime,0)
+const cancel=soundCue(resolve,'library-id',2)
+cancel();await tick()
+assert.equal(played,4)
+console.log('OK:',old.length,'legacy reports,',all.length,'current reports, date ranges, IDs, sound lifecycle and catalog digest')
