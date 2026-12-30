@@ -10,7 +10,7 @@ p = json.loads(read('../packages/NHKEew-2.0.0.twplugin'))
 geo = json.JSONDecoder().raw_decode(p['component']['game'].split('var MAP=')[1])[0]
 rows = json.loads(read('events.json'))
 assert len(geo)==47 and all(row[7] and all(0<=i<47 for i in row[7]) for row in rows)
-p.update(version='2.1.0',caption='按题号选取日本气象厅历史警报。可指定一条，或按日期范围顺序播报。分县地图、震源与警戒地区随速报更新。点击画面收起。')
+p.update(version='2.2.0',caption='按题目日期或自选日期安排日本气象厅历史警报。可指定一条，或按日期范围顺序播报。分县地图、震源与警戒地区随速报更新。点击画面收起。')
 def program(mode):
     data = rows if mode=='game' else [r[:5] for r in rows]
     vectors = 'const GEO='+encode(geo)+';\n' if mode=='game' else ''

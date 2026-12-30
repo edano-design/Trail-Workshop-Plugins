@@ -16,12 +16,27 @@ function label(e){
 function validDay(day){
   return /^\d{4}-\d\d-\d\d$/.test(day)&&Number.isFinite(Date.parse(day))&&new Date(day).toISOString().startsWith(day)
 }
-function series(r){
+// A card-bound rule wins over the fallback for the same local question number.
+// Old hosts have no questionDate property. A missing date on a capable host is authoritative.
+function series(r,context){
+  if(r.card){
+    const date=context&&Object.hasOwn(context,'questionDate')?context.questionDate:r.date
+    if(!validDay(date))return []
+    const end=r.end||date
+    const batch=reports.filter(e=>e.date>=date&&e.date<=end)
+    return r.n?batch.slice(r.n-1,r.n):batch
+  }
   if(r.event)return ids.has(r.event)?[ids.get(r.event)]:[]
   return reports.filter(e=>e.date>=r.from&&e.date<=r.to)
 }
+function sameTarget(a,b){
+  return a.card?b.card===a.card:!b.card&&a.slot===b.slot
+}
+function target(list,v){
+  return list?.find(r=>r.card&&r.card===String(v.question))??list?.find(r=>!r.card&&r.slot===Number(v.position))
+}
 function encode(list){
-  return list.map(r=>'Q'+r.slot+' '+(r.event?label(ids.get(r.event)):r.from+'~'+r.to)).join('; ')
+  return list.map(r=>r.card?'Q'+r.slot+'@'+r.card+' 当日='+r.date+(r.n?'#'+r.n:'~'+(r.end||'当日')):'Q'+r.slot+' '+(r.event?label(ids.get(r.event)):r.from+'~'+r.to)).join('; ')
 }
 function decode(raw){
   const s=String(raw??'').trim()
@@ -34,9 +49,19 @@ function decode(raw){
   }else rows=s.split(/[;；\n]+/).map(k=>k.trim()).filter(Boolean)
   const list=[]
   for(const line of rows){
+    const linked=!legacy&&line.match(/^Q(\d+)@([\w-]{1,128}) 当日=(\d{4}-\d\d-\d\d)(?:#([1-9]\d{0,3})|~(当日|\d{4}-\d\d-\d\d))$/)
+    if(linked){
+      const [,q,card,date,n,end]=linked
+      if(!Number.isSafeInteger(+q)||+q<1||!validDay(date)||list.some(r=>r.card===card))return null
+      if(end&&end!=='当日'&&(!validDay(end)||end<date))return null
+      const r={slot:+q,card,date,...(n?{n:+n}:{end:end==='当日'?'':end})}
+      if(n&&!series(r).length)return null
+      list.push(r)
+      continue
+    }
     const m=legacy?null:line.match(/^Q?(\d+)\s+(.+)$/i)
     const slot=Number(legacy?line?.slot:m?.[1])
-    if(!Number.isSafeInteger(slot)||slot<1||list.some(r=>r.slot===slot))return null
+    if(!Number.isSafeInteger(slot)||slot<1||list.some(r=>!r.card&&r.slot===slot))return null
     let r={slot}
     if(legacy){
       if(line.mode==='random'||line.mode==='sequence')Object.assign(r,{from:line.from,to:line.to})

@@ -60,6 +60,10 @@ footer{gap:4px}
 .intro{animation:appear .19s ease-out}
 @keyframes appear{from{opacity:.35;transform:translateY(3px)}}
 @media(max-width:274px){input[type=date]{font-size:11px;width:110px}.choice{gap:4px}.mag{font-size:11px}.date .datebutton{gap:3px;font-size:12px}.datebutton svg{display:none}#root{font-size:12px}#slot{width:30px}#apply{padding:0 8px}}
+.source{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px;min-height:24px}
+.source button,.date .load{font-size:12px;padding:3px 6px;flex-shrink:0;color:var(--ink)}
+.source button[aria-pressed=true]{background:var(--lit)}
+.source .load,.source .bound{flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--quiet)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <header><label>Q<input type="number" min="1" step="1" aria-label="题号" id="slot" value="1"></label>
@@ -78,12 +82,102 @@ function span(parent,text,cls){
   n.className=cls;n.textContent=text;parent.append(n)
 }
 let rules=[],seq=false,listing=false,selected=reports.at(-1),from=selected.date,to=from,raw=null,invalid=false
+let linked=null,live=null,book=null
+function bind(card){
+  if(!validDay(card.date)){note.textContent='题目日期需精确到日';return}
+  const keep=seq&&to!==from&&to>card.date
+  linked=card
+  slot.value=card.slot
+  from=card.date
+  if(!keep)to=from
+  selected=reports.find(e=>e.date===from)
+  show()
+}
+function importDates(){
+  const file=document.createElement('input')
+  file.type='file';file.accept='.json,application/json'
+  file.onchange=async()=>{
+    const chosen=file.files[0]
+    if(!chosen)return
+    try{
+      const m=JSON.parse(await chosen.text())?.data?.editorMeta?.workshop
+      const pools=m?.pools?.length?m.pools:[{start:0}]
+      const entries=[]
+      for(const [card,q] of Object.entries(m.questions)){
+        if(!/^[\w-]{1,128}$/.test(card)||!validDay(q?.date)||!Number.isSafeInteger(q.slot))continue
+        const pool=pools.findLast(p=>p.start<=q.slot)
+        if(!pool||!Number.isSafeInteger(pool.start)||pool.start<0)continue
+        entries.push({card,slot:q.slot-pool.start+1,date:q.date,title:[pools.length>1?pool.name:'',q.title||card].filter(Boolean).join(' · ')})
+      }
+      if(!entries.length){note.textContent='没有精确到日的题目';return}
+      book=entries
+      chooseCard()
+    }catch{note.textContent='无法读取剧本日期'}
+  }
+  file.click()
+}
+function chooseCard(){
+  if(live){bind(live);return}
+  slot.disabled=true
+  main.replaceChildren()
+  const bar=document.createElement('div');bar.className='date'
+  button(bar,'返回',show)
+  button(bar,book?'重新读取 JSON':'读取剧本 JSON',importDates,'load')
+  const rows=document.createElement('div');rows.className='rows intro'
+  main.append(bar,rows)
+  if(book){
+    for(const c of book){
+      const row=button(rows,'',()=>bind(c),'choice')
+      row.title=c.title
+      span(row,'Q'+c.slot,'time')
+      span(row,c.title,'name')
+      span(row,c.date,'mag')
+    }
+    const at=book.findIndex(c=>c.slot===slot.valueAsNumber)
+    if(at>0)rows.scrollTop=rows.children[at].offsetTop-rows.offsetTop
+  }else{
+    const empty=document.createElement('div');empty.className='empty'
+    empty.textContent='在本机读取题卡和日期'
+    rows.append(empty)
+  }
+  note.textContent=book?book.length+' 张题卡':''
+  apply.disabled=false;apply.textContent='取消';apply.onclick=show
+}
+function dateSource(){
+  const strip=document.createElement('div')
+  strip.className='source'
+  const use=button(strip,linked?'✓ 题目日期':'题目日期',()=>{
+    if(linked){linked=null;show()}
+    else chooseCard()
+  })
+  use.setAttribute('aria-pressed',!!linked)
+  use.title=linked?'解除日期关联':live?'使用当前题目的日期':'从本机剧本读取题目日期'
+  if(linked){
+    const text=linked.title||(live?.card===linked.card?'当前题目':'Q'+linked.slot)+' · '+(seq&&to!==from?'从当日开始':'当日')
+    const current=button(strip,text,chooseCard,'bound')
+    current.title=text
+  }else if(live){
+    span(strip,validDay(live.date)?'Q'+live.slot+' · '+live.date:'未设完整日期','mag')
+  }else{
+    button(strip,book?'选择题卡':'读取剧本 JSON',book?chooseCard:importDates,'load')
+  }
+  main.append(strip)
+}
 function edit(r){
   listing=false
+  linked=null
   if(r){
-    slot.value=r.slot;seq=!r.event
-    selected=series(r)[0]??selected
-    from=r.from||selected.date;to=r.to||from
+    slot.value=r.slot;seq=!(r.event||r.n)
+    if(r.card){
+      const origin=live?.card===r.card?live:book?.find(c=>c.card===r.card)
+      linked=origin||{card:r.card,slot:r.slot,date:r.date}
+      slot.value=linked.slot
+      from=linked.date;to=r.end||from
+      selected=series({...r,date:from})[0]
+    }else{
+      selected=series(r)[0]
+      from=r.from||selected.date;to=r.to||from
+    }
   }
   show()
 }
@@ -93,6 +187,12 @@ function save(rows){
   TW.send('set',{id:'rules',value})
 }
 function plan(){
+  if(linked){
+    const key={slot:linked.slot,card:linked.card,date:from}
+    if(seq)return {...key,end:from===to?'':to}
+    const n=reports.filter(e=>e.date===from).indexOf(selected)+1
+    return {...key,n}
+  }
   return {slot:slot.valueAsNumber,...(seq?{from,to}:{event:selected?.id})}
 }
 function status(){
@@ -102,12 +202,14 @@ function status(){
     apply.disabled=false;apply.textContent='＋ 新增'
     return
   }
-  const r=plan(),old=rules.find(v=>v.slot===r.slot)
+  const r=plan(),old=rules.find(v=>sameTarget(v,r))
   const bad=!Number.isSafeInteger(r.slot)||r.slot<1
-  const n=seq?series(r).length:+!!selected
+  const n=linked&&!validDay(from)?0:seq?series(r).length:+!!selected
   const same=old&&JSON.stringify(old)===JSON.stringify(r)
   apply.disabled=bad||!n||same
   note.textContent=bad?'请输入题号':seq?n+' 条 · 依时序播放':selected?selected.date+'  '+selected.time:'当天无记录'
+  if(linked&&!validDay(from))note.textContent='未设完整日期'
+  else if(linked&&seq&&to<from)note.textContent='请修改结束日期'
   apply.textContent=same?'已保存':old?'更新 Q'+r.slot:'加入 Q'+(bad?'':r.slot)
 }
 function dayInput(value,label,fn){
@@ -123,7 +225,7 @@ function calendar(value,label,fn){
   el.className='datebutton'
   el.setAttribute('aria-label',label+' '+value)
   el.innerHTML=icon('M3 4h14v13H3zM3 8h14M6 2v4m8-4v4')
-  span(el,value,'')
+  span(el,value||'未设日期','')
   el.onclick=()=>archive(value,fn)
   return el
 }
@@ -154,7 +256,7 @@ function archive(value,fn,year){
   note.textContent=year?items.length+' 个日期':dates[0].slice(0,4)+' – '+dates.at(-1).slice(0,4)+'  ·  '+reports.length+' 条'
 }
 function chooseDay(day){
-  from=to=day;selected=reports.find(e=>e.date===day);show()
+  linked=null;from=to=day;selected=reports.find(e=>e.date===day);show()
 }
 function show(){
   apply.onclick=confirmEdit
@@ -162,7 +264,7 @@ function show(){
   $('#list').setAttribute('aria-pressed',listing)
   $('.switch').classList.toggle('seq',seq)
   for(const k of ['one','seq'])$('#'+k).setAttribute('aria-pressed',seq===(k==='seq'))
-  slot.disabled=listing
+  slot.disabled=listing||!!linked
   main.replaceChildren()
   const rows=document.createElement('div')
   rows.className='rows intro'
@@ -171,8 +273,8 @@ function show(){
       const line=document.createElement('div');line.className='saved'
       const item=button(line,'',()=>edit(r))
       const e=ids.get(r.event)
-      const info=e?label(e)+' '+e.name:r.from+' ~ '+r.to
-      item.title=info
+      const info=r.card?'题目日期 '+r.date+(r.n?' · 第 '+r.n+' 条':r.end?' ~ '+r.end:' · 当日'):e?label(e)+' '+e.name:r.from+' ~ '+r.to
+      item.title=r.card?info+' · '+r.card:info
       const num=document.createElement('b');num.textContent='Q'+r.slot;item.append(num)
       span(item,info,'name')
       const remove=button(line,'',()=>save(rules.filter(v=>v!==r)),'remove')
@@ -183,9 +285,9 @@ function show(){
   }else{
     const date=document.createElement('div');date.className='date'
     if(seq){
-      date.append(calendar(from,'起始日期',d=>{from=d;if(to<d)to=d;show()}))
+      date.append(calendar(from,'起始日期',d=>{linked=null;from=d;if(to<d)to=d;show()}))
       span(date,'—','')
-      date.append(calendar(to,'结束日期',d=>{to=d;if(from>d)from=d;show()}))
+      date.append(calendar(to,'结束日期',d=>{if(linked&&d<from){note.textContent='结束日期早于题目日期';return}to=d;if(from>d)from=d;show()}))
     }else{
       const back=dates.filter(d=>d<from).at(-1),next=dates.find(d=>d>from)
       const prev=button(date,'',()=>chooseDay(back))
@@ -195,7 +297,8 @@ function show(){
       fwd.setAttribute('aria-label','下一个有警报的日期');fwd.disabled=!next;fwd.innerHTML=icon('M8 4l6 6-6 6')
     }
     main.append(date)
-    const batch=series({from,to:seq?to:from})
+    dateSource()
+    const batch=validDay(from)?series({from,to:seq?to:from}):[]
     if(!batch.length){
       const empty=document.createElement('div');empty.className='empty'
       empty.textContent='这段时间没有警报'
@@ -223,7 +326,7 @@ function show(){
   if(active)rows.scrollTop=Math.max(0,active.offsetTop-rows.offsetTop-rows.clientHeight+active.offsetHeight)
 }
 $('#list').onclick=()=>{listing=!listing;show()}
-$('#one').onclick=()=>{listing=seq=false;chooseDay(from)}
+$('#one').onclick=()=>{listing=seq=false;to=from;selected=selected?.date===from?selected:reports.find(e=>e.date===from);show()}
 $('#seq').onclick=()=>{listing=false;seq=true;show()}
 slot.oninput=status
 
@@ -231,20 +334,31 @@ function confirmEdit(){
   if(listing){
     let n=1
     while(rules.some(v=>v.slot===n))n++
-    slot.value=n;listing=false;show();slot.select()
+    linked=null;slot.value=n;listing=false;show();slot.select()
   }else{
     const r=plan()
-    save([...rules.filter(v=>v.slot!==r.slot),r])
+    save([...rules.filter(v=>!sameTarget(v,r)),r])
   }
 }
 TW.render(v=>{
+  live=v.question&&Number.isSafeInteger(v.position)&&v.position>0&&Object.hasOwn(v,'questionDate')?
+    {card:String(v.question),slot:v.position,date:v.questionDate||''}:null
   const text=v.params?.rules??''
-  if(raw===text)return
+  if(raw===text){
+    if(!listing&&linked&&live?.card===linked.card&&(live.date!==from||linked.slot!==live.slot)){
+      const rule=rules.find(r=>r.card===linked.card)
+      if(rule)edit(rule)
+      else if(validDay(live.date))bind(live)
+      else{linked=live;from=to='';selected=null;show()}
+    }
+    else if(!listing&&$('.source')){$('.source').remove();dateSource();main.insertBefore($('.source'),$('.rows'))}
+    return
+  }
   const first=raw===null
   raw=text
   const parsed=decode(raw)
   invalid=!parsed;rules=parsed||[]
-  if(first&&rules.length)edit(rules[0])
-  else if(!listing&&rules.some(r=>r.slot===slot.valueAsNumber))edit(rules.find(r=>r.slot===slot.valueAsNumber))
+  if(first&&rules.length)edit(rules.find(r=>r.card&&r.card===live?.card)||rules[0])
+  else if(!listing)edit(rules.find(r=>sameTarget(r,plan())))
   else show()
 })

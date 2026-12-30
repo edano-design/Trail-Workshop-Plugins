@@ -1,0 +1,42 @@
+--- a/src/components.js
++++ b/src/components.js
+@@ -133,5 +133,5 @@
+   function value(r){
+     const s=state(),p=r.manifest,c=context,has=k=>p.capabilities.includes(k)
+-    const v={name:p.name,capabilities:p.capabilities,api:p.api,mode:'game',params:r.settings.params,phase:c.phase,detail:c.detail,step:c.step,pool:c.pool,position:c.position,total:c.total,party:c.party,leader:c.leader,question:c.question,ending:c.ending,
++    const v={name:p.name,capabilities:p.capabilities,api:p.api,mode:'game',params:r.settings.params,phase:c.phase,detail:c.detail,step:c.step,pool:c.pool,position:c.position,total:c.total,party:c.party,leader:c.leader,question:c.question,questionDate:s.twVisualWorld?.date??null,ending:c.ending,
+       theme:{paper:look.paper,ink:look.questionInk,accent:look.headerColor}}
+     if(has('history'))v.history={answers:(s.player_answers||[]).filter(x=>Number.isInteger(x)&&x>0),decisions:s.twVisualWorld?.decisions??[],partial:!!c.partial,settled:!!s.twVisualWorld?.settled}
+--- a/src/plugin-desk.js
++++ b/src/plugin-desk.js
+@@ -109,4 +109,5 @@
+   function sync(preview){
+     const win=frame()
++    if(custom&&current(active))custom.update(editorContext(current(active)))
+     musician.sync(win,meta(),layout(),panel.hidden)
+     const data=playerData(rows())
+@@ -158,4 +159,10 @@
+       (ok&&p.component.editor?'<div class="component-editor" style="height:280px"></div>':'')+fields+(p.api===3?'<div class="ui-tokens">'+p.rules.functions.map(f=>'<span>ƒ '+esc(f.name)+'</span>').join('')+'</div>':'')+'</div>'
+   }
++  function editorContext(row){
++    const pk=question(),m=meta(),card=m.questions?.[pk]
++    const start=m.pools?.findLast(p=>p.start<=card?.slot)?.start??0
++    return {name:row.manifest.name,api:row.manifest.api,mode:'editor',params:row.settings.params,
++      question:pk??null,position:Number.isInteger(card?.slot)?card.slot-start+1:null,questionDate:card?.date??null}
++  }
+   function editParam(id,key,value){
+     const r=current(id),field=r?.manifest?.component?.fields.find(f=>f.id===key)
+@@ -164,5 +171,5 @@
+     const input=[...panel.querySelectorAll('[data-param]')].find(t=>t.dataset.param===key)
+     if(input)input[field.kind==='boolean'?'checked':'value']=value
+-    custom?.update({name:r.manifest.name,api:r.manifest.api,mode:'editor',params:current(id).settings.params})
++    custom?.update(editorContext(current(id)))
+     return true
+   }
+@@ -203,5 +210,5 @@
+     if(slot){
+       const p=row.manifest
+-      custom=componentFrame(window,slot,p.component.editor,{name:p.name,api:p.api,mode:'editor',params:row.settings.params},
++      custom=componentFrame(window,slot,p.component.editor,editorContext(row),
+         (name,arg)=>{if(name==='set'&&active===p.id&&authorized(p))editParam(p.id,arg?.id,arg?.value)},
+         ()=>{slot.remove();status('自定义编辑器未就绪，可直接编辑参数')})
