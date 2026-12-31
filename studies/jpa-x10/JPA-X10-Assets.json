@@ -1,0 +1,353 @@
+{
+  "firmware": "R1FA014",
+  "assets": [
+    {
+      "key": "bg",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-land-hdpi/ms_bg_background_icn.png",
+      "bytes": 162742,
+      "sha256": "2841ea55bbcb11b794b6dccbea38f7ade159056b8b6ac2fca081e08300d386cb"
+    },
+    {
+      "key": "strip",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-land-hdpi/statusbar_background.png",
+      "bytes": 5400,
+      "sha256": "b615fce0c54d66b5914564c26f5c2e4bae349829c9dd6af20a4c2a64cc3ba0ad"
+    },
+    {
+      "key": "shade",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/status_bar_background.png",
+      "bytes": 1059,
+      "sha256": "14a7cc9dc20ea30ac3f7e624747d937acde3efef84efd61b2fec5c560278942a"
+    },
+    {
+      "key": "tray_handle_normal",
+      "source": "XperiaX10_UI_AI_Handoff/Launcher_Home/DECODED_RES/res/drawable-land-hdpi/tray_handle_normal.png",
+      "bytes": 26684,
+      "sha256": "f87c76a202bfc4f679803a3440c0a18c9a9b6f8e42feff96114ad75b1df2e997"
+    },
+    {
+      "key": "tray_handle_pressed",
+      "source": "XperiaX10_UI_AI_Handoff/Launcher_Home/DECODED_RES/res/drawable-land-hdpi/tray_handle_pressed.png",
+      "bytes": 25214,
+      "sha256": "ded241e542dbe57791d4e4c36cbcf4c849074fdee2b4af9183753a0408e16548"
+    },
+    {
+      "key": "ic_tray_expand",
+      "source": "XperiaX10_UI_AI_Handoff/Launcher_Home/DECODED_RES/res/drawable-land-hdpi/ic_tray_expand.png",
+      "bytes": 479,
+      "sha256": "c369f86e60ec78f6909af796a36df05739570b66ca490819e4201cab4bd8a5c1"
+    },
+    {
+      "key": "ic_tray_collapse",
+      "source": "XperiaX10_UI_AI_Handoff/Launcher_Home/DECODED_RES/res/drawable-land-hdpi/ic_tray_collapse.png",
+      "bytes": 480,
+      "sha256": "f47d048dfc8c962c50f59db920adedec81cef995cc502950fd59c918a3bcd271"
+    },
+    {
+      "key": "agenda",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/ic_menu_agenda.png",
+      "bytes": 3307,
+      "sha256": "da78671419f727d708f72c1a376716cffd4180af2b956bf41e3a61c1dfd0cf38"
+    },
+    {
+      "key": "mapmode",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/ic_menu_mapmode.png",
+      "bytes": 2400,
+      "sha256": "aefac641bf6667656155d5025d09ef5c82fad97da2d92eafa84db018f8d82799"
+    },
+    {
+      "key": "back",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/ic_menu_back.png",
+      "bytes": 1880,
+      "sha256": "a1705b9215c8ba42a49cf79e766c3a7a51ea254bd73bbd0938689d916c8456e6"
+    },
+    {
+      "key": "friendslist",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/ic_menu_friendslist.png",
+      "bytes": 2105,
+      "sha256": "86309049cc6641a3459b7e11c3877f479351eea2f8297e9fe7a1aaa766b94a3e"
+    },
+    {
+      "key": "view",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/ic_menu_view.png",
+      "bytes": 2823,
+      "sha256": "0c7595d80d860d37a19e555f4a298f772ff4370efc1af359dacd20a2cd83e6aa"
+    },
+    {
+      "key": "bat0",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_0.png",
+      "bytes": 1427,
+      "sha256": "d7ccf1bfada424fc2fc1f1812f2f4197da08d42a23c48fef57d9599a769acad1"
+    },
+    {
+      "key": "bat10",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_10.png",
+      "bytes": 1459,
+      "sha256": "c821e8a2a96cfe4f41636a5a4a15d2af3b103991040216f7f426926d502908ea"
+    },
+    {
+      "key": "bat20",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_20.png",
+      "bytes": 1481,
+      "sha256": "baa52d472a776721ef50eb95d34cdc6e37f963094430231a2c28c30726fc0710"
+    },
+    {
+      "key": "bat40",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_40.png",
+      "bytes": 1486,
+      "sha256": "8fe35c4f2063c73f0a22e42638901f26215a495055f2de0fea2eb1489c430688"
+    },
+    {
+      "key": "bat60",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_60.png",
+      "bytes": 1476,
+      "sha256": "4a749f036a5ba6d06771ee290121b91d5d77d9d62532d2bedf9d8d28afdf0b47"
+    },
+    {
+      "key": "bat80",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_80.png",
+      "bytes": 1452,
+      "sha256": "0abd0bff3788fe4fa75019a66893cfb44a75c90b39f19a02ca70850f485a46b9"
+    },
+    {
+      "key": "bat100",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_100.png",
+      "bytes": 1384,
+      "sha256": "0a68c5d3d4509668bef2476310d5bd30980ed8ff02594be35fa49c3ffa192bae"
+    },
+    {
+      "key": "batcharge_anim0",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_charge_anim0.png",
+      "bytes": 1433,
+      "sha256": "0edfa42330a0affe9d593c9cf7036a8d934b75eb5d43cebece9e252d0f4925fd"
+    },
+    {
+      "key": "batcharge_anim1",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_charge_anim1.png",
+      "bytes": 1458,
+      "sha256": "b366da558ef2c6d8cda90c8a8a8d6d24f3f4aa6692073d9a2344d852603e59fe"
+    },
+    {
+      "key": "batcharge_anim2",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_charge_anim2.png",
+      "bytes": 1460,
+      "sha256": "dcfba7221e1c369df442b026e6c77797f9bd30ab8393cc63c8d0895be3d468d1"
+    },
+    {
+      "key": "batcharge_anim3",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_charge_anim3.png",
+      "bytes": 1446,
+      "sha256": "7f3bd20cce0c7cdd88d31c2b1a526f0a95eda36211b1be0863391631c1872db4"
+    },
+    {
+      "key": "batcharge_anim4",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_charge_anim4.png",
+      "bytes": 1449,
+      "sha256": "d65259035d66d4798896104bcecbcd5fcaf4dd17c702d6dd6f14c35f5f0e1f4f"
+    },
+    {
+      "key": "batcharge_anim5",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_battery_charge_anim5.png",
+      "bytes": 1457,
+      "sha256": "e6fe56d95838048a02f1a2a6480da34f68889ad0742dfae32b0f5690ba98b4bd"
+    },
+    {
+      "key": "stat_sys_ringer_silent",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_sys_ringer_silent.png",
+      "bytes": 1071,
+      "sha256": "fede65abdeab17704a6217ce4d719f7dfbe47b3eb01dad663d49fbea6b576a9d"
+    },
+    {
+      "key": "stat_notify_more",
+      "source": "C_UI_Resources/framework-res_decoded/res/drawable-hdpi/stat_notify_more.png",
+      "bytes": 914,
+      "sha256": "06cfa4d8030623c9c82ad257fc07565f5909aa8302aeb754aa05305fc3891eb5"
+    },
+    {
+      "key": "stat_playing_music",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_stat_playing_music_icn.png",
+      "bytes": 1133,
+      "sha256": "9dd200f6d7d024ca6e3e690406309c6cbb9183800a897897ff10acc880dbbf71"
+    },
+    {
+      "key": "for_application_tray",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_for_application_tray_icn.png",
+      "bytes": 5753,
+      "sha256": "7c9d332c4c83d167f44d0187d188996d3cfeb8c3f118cdd09ce2ab4ae9a64582"
+    },
+    {
+      "key": "default_album_art_for_player",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_default_album_art_for_player_icn.png",
+      "bytes": 35118,
+      "sha256": "b8bb89f5b67f82713e8e6d741eb735d65a70b2d93a24063c7fe27fdd2e87a732"
+    },
+    {
+      "key": "previous",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_player_previous_icn.png",
+      "bytes": 4032,
+      "sha256": "1a5310fc7783a3cc83195742ecf19dc028fcb0449577da72c10206f5d3849b46"
+    },
+    {
+      "key": "play",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_player_play_icn.png",
+      "bytes": 9192,
+      "sha256": "e4b68edf7b95b0e3af15861d9951a959b0be4cd1534fc9498248f9e6d7ffd98d"
+    },
+    {
+      "key": "next",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_player_next_icn.png",
+      "bytes": 4010,
+      "sha256": "dac774c72d98be9d278d481da2dc321819b7647aa2230680fde7cf77b8f964e2"
+    },
+    {
+      "key": "stop",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_player_stop_icn.png",
+      "bytes": 8900,
+      "sha256": "5d5ede975d054b284fcac539ceeb192cbc5416cbb04c3010d51f67056c859d1f"
+    },
+    {
+      "key": "volume",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_player_volume_icn.png",
+      "bytes": 1638,
+      "sha256": "e51df9c27f4784854144ce1cd5783f1b1074b0273225c9978bbe6d938a4526ed"
+    },
+    {
+      "key": "shuffle_on",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_player_shuffle_on_icn.png",
+      "bytes": 1481,
+      "sha256": "023d51ced001804d28c56947c682b1d698523ace855ef81b0debc5b4aeb97057"
+    },
+    {
+      "key": "shuffle_off",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_player_shuffle_off_icn.png",
+      "bytes": 957,
+      "sha256": "28e40f416b8fb0d67c1d4d268ab2c839c621c2c2f689a9cf5ca56e80ec361131"
+    },
+    {
+      "key": "repeat_all",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_player_repeat_all_icn.png",
+      "bytes": 1666,
+      "sha256": "255860e9ee0f805ba7d4973d561a30bb51fad112995298f13bb338a5421f4ece"
+    },
+    {
+      "key": "repeat_off",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_player_repeat_off_icn.png",
+      "bytes": 954,
+      "sha256": "693840d80a5955e956b13399e2cca80fa1b1c048c85fdcb98041b5ddde6e779f"
+    },
+    {
+      "key": "i1",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_1_icn.png",
+      "bytes": 2969,
+      "sha256": "394a83eb4fc0b6312143aa95ce6e77f2cc2c936bd965e4b526b6de8a80bb5f5c"
+    },
+    {
+      "key": "h1",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_highlighted_1_icn.png",
+      "bytes": 3295,
+      "sha256": "31fb52903fa385eb2b4de4a6e2404554366c5034c0a115de94f8c2fe7d561e0e"
+    },
+    {
+      "key": "i3",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_3_icn.png",
+      "bytes": 2722,
+      "sha256": "8dddd44bcc11f2564c26acc4fcc8921467ffeee0da75de0e2a1970e1cbad8884"
+    },
+    {
+      "key": "h3",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_highlighted_3_icn.png",
+      "bytes": 3032,
+      "sha256": "76a531841d7793333f11df97c3675c2f920cc969572aaa509b0cf75f21a048b3"
+    },
+    {
+      "key": "i5",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_5_icn.png",
+      "bytes": 2454,
+      "sha256": "446af04cf1d29488523d63affaa3a475ec3c8186571d7ce7b8c6f98120f783a8"
+    },
+    {
+      "key": "h5",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_highlighted_5_icn.png",
+      "bytes": 2768,
+      "sha256": "8adc98afcd5ff66c14bc2d6bc4b097c25d9ed8b9302c8f614d67eaf2625a6c1e"
+    },
+    {
+      "key": "i7",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_7_icn.png",
+      "bytes": 2159,
+      "sha256": "c3eaef63123d11c1c6278fad3ad23167f9af5660a29ebb8913f653f931fc6726"
+    },
+    {
+      "key": "h7",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_highlighted_7_icn.png",
+      "bytes": 2448,
+      "sha256": "0f66ff4ca5cb34bf3c2a01cf6811f45f500bd534af583fc0023f492d2f30aacd"
+    },
+    {
+      "key": "i9",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_9_icn.png",
+      "bytes": 1772,
+      "sha256": "e9c5697f2657bb50267044c1ee01081bd5c77636ce746589a2bb95992085ae0d"
+    },
+    {
+      "key": "h9",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_highlighted_9_icn.png",
+      "bytes": 2058,
+      "sha256": "194a712e26ce50c8eb2457928fab871972b5e4138061b357d62deb224548c9b9"
+    },
+    {
+      "key": "i11",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_11_icn.png",
+      "bytes": 1292,
+      "sha256": "d0702178b102b19a5437b9882427a4af33c09b67ac7ee1efacf503841a86688d"
+    },
+    {
+      "key": "h11",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_highlighted_11_icn.png",
+      "bytes": 1641,
+      "sha256": "eb2cd24483d3849ad78296f4cd87e87c048816e174d933fa00c675875c0098c2"
+    },
+    {
+      "key": "i13",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_13_icn.png",
+      "bytes": 426,
+      "sha256": "9fea55604efaef2be28a40a7dd333add051be68b34270537f98fd85b4f3b6f08"
+    },
+    {
+      "key": "h13",
+      "source": "B_Mediascape/DECODED_RES/res/drawable-hdpi/ms_pivot_on_preview_tile_highlighted_13_icn.png",
+      "bytes": 833,
+      "sha256": "1de78c2052c75e92ad5fb4f604353025f61bc9d498dfbc3ba6b02da45fb0a1f5"
+    },
+    {
+      "key": "timescape",
+      "source": "B_Timescape/DECODED_RES/res/drawable-hdpi/ts_application_icn.png",
+      "bytes": 5007,
+      "sha256": "5ffef50a27dd412196b4875e2bcf18964ba62e77988576d4217ff2cecc69baee"
+    },
+    {
+      "key": "font",
+      "source": "A_system_root/fonts/DroidSans.ttf",
+      "bytes": 190044,
+      "sha256": "4e2371bc0e4cf6983342e150412f140da79d674c9be0b56458401f581072ecd3"
+    }
+  ],
+  "animation": [
+    {
+      "file": "TS_SCROLL_FALLIN",
+      "sha256": "b2944575d7ade63760dcebd912fb761c6c8d35eaa586d79418c69de28550b9cf"
+    },
+    {
+      "file": "TS_SCROLL_LINEAR",
+      "sha256": "64e5b1fc268bdd9e88bb9519c17509ab4724042887a45586306efea8fe565859"
+    },
+    {
+      "file": "TS_INTRO",
+      "sha256": "2a47ec2febd5b9b1ccb186c78e2f6cfa8dd97c60c68ddcd30bdcec9b7a245f8a"
+    },
+    {
+      "file": "TS_SMEAR_app",
+      "sha256": "c5fb0846283e7babcf4db47f9e070ed28ca7d02af685b8edb71272ab8d2df811"
+    }
+  ]
+}
