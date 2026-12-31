@@ -33,8 +33,15 @@
     {
       "id": "ext-nhk-eew",
       "name": "NHK 緊急地震速報",
-      "caption": "按题目日期或自选日期安排日本气象厅历史警报。可指定一条，或按日期范围顺序播报。分县地图、震源与警戒地区随速报更新。点击画面收起。",
+      "caption": "跟随当前题卡日期顺播日本气象厅历史警报。点选单条试播。",
       "versions": [
+        {
+          "version": "3.1.0",
+          "file": "NHKEew-3.1.0.twplugin",
+          "sha256": "2f8a570a336b3bc66a30254b6de5641b8b28774bc28d7b5d7208785b72c2f25c",
+          "api": 4,
+          "minWorkshop": "0.11.5"
+        },
         {
           "version": "3.0.0",
           "file": "NHKEew-3.0.0.twplugin",
