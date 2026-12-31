@@ -11,9 +11,12 @@ for file in sorted(Path('packages').glob('*.twplugin')):
             p=json.loads(z.read('manifest.json'))
     else:
         p=json.loads(file.read_bytes())
-    assert p['api'] in (1,2,3) and p['id'].startswith('ext-')
+    assert p['api'] in (1,2,3,4) and p['id'].startswith('ext-')
     d=records.setdefault(p['id'],dict(id=p['id'],name=p['name'],caption=p['caption'],versions=[]))
-    d['versions'].append(describe(file,p['id'],p['version']))
+    release=describe(file,p['id'],p['version'])
+    if p['api']==4:
+        release.update(api=4,minWorkshop=p['minWorkshop'])
+    d['versions'].append(release)
     d['versions'].sort(key=lambda v:list(map(int,v['version'].split('.'))),reverse=True)
     if p['version']==d['versions'][0]['version']:
         d.update(name=p['name'],caption=p['caption'])

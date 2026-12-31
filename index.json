@@ -36,6 +36,13 @@
       "caption": "按题目日期或自选日期安排日本气象厅历史警报。可指定一条，或按日期范围顺序播报。分县地图、震源与警戒地区随速报更新。点击画面收起。",
       "versions": [
         {
+          "version": "3.0.0",
+          "file": "NHKEew-3.0.0.twplugin",
+          "sha256": "452a2fd273d000729a64cadacc0b1d5cfe28e365d6006427d19742d403d12c41",
+          "api": 4,
+          "minWorkshop": "0.11.3"
+        },
+        {
           "version": "2.2.0",
           "file": "NHKEew-2.2.0.twplugin",
           "sha256": "6440604bed7df13521065d08447158f8a56ab66eea77deaf7a13e027a2839673"
