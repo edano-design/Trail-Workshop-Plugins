@@ -1,0 +1,54 @@
+// JPA X10 · NCT Other / Code 1 · local visual integration
+;(() => {
+ const src='' // Hosted build: HTTPS URL of the phone page
+ const host=document.getElementById('game_window')
+ const title=host?.querySelector('.game_header')
+ if(!title)return
+ window.jpaPhone11?.remove()
+ const css=document.createElement('style'), mount=document.createElement('iframe')
+ mount.title='Japan: Power Adrift · Xperia X10'
+ mount.id='jpaPhone11'
+ mount.referrerPolicy='no-referrer'
+ mount.setAttribute('allow','autoplay')
+ mount.setAttribute('sandbox','allow-scripts')
+ css.textContent=`
+ #game_window.jpa11{overflow:visible!important;height:auto!important;min-height:0!important}
+ #game_window.jpa11 > :not(.game_header):not(#jpaPhone11):not(#openJPA11){display:none!important}
+ #jpaPhone11{display:block!important;position:relative;left:50%;transform:translateX(-50%);border:0;max-width:none!important;margin:0;padding:0;z-index:3;background:transparent}
+ `
+ const size=()=>{
+   const width=Math.min(document.documentElement.clientWidth-4,host.clientWidth*1550/1100)
+   mount.style.width=Math.floor(width)+'px'
+   mount.style.height=Math.ceil(Math.min(width*820/1550,innerHeight*.94))+'px'
+ }
+ const recentre=event=>{
+   if(event.source!==mount.contentWindow||event.data!=='x10.fit')return
+   const rect=mount.getBoundingClientRect()
+   if(rect.top<0||rect.bottom>innerHeight)mount.scrollIntoView({block:'nearest',behavior:'instant'})
+ }
+ window.addEventListener('message',recentre)
+ const ro=new ResizeObserver(size)
+ const remove=()=>{ro.disconnect();window.removeEventListener('message',recentre);window.removeEventListener('resize',size);document.getElementById("openJPA11")?.remove();mount.remove();picker.remove();css.remove();host.classList.remove('jpa11');delete window.jpaPhone11}
+ const picker=document.createElement('input')
+ picker.type='file';picker.accept='.html';picker.hidden=true
+ document.body.append(picker)
+ document.head.append(css);host.classList.add('jpa11')
+ title.after(mount);size();ro.observe(host);window.addEventListener('resize',size)
+ window.jpaPhone11={remove}
+ if(src)mount.src=src
+ else{
+  const button=document.createElement('button')
+  button.textContent='打开 JPA-X10-11.html'
+  button.style.cssText='position:absolute;left:50%;top:45%;transform:translateX(-50%);z-index:5;padding:12px 24px'
+  button.id='openJPA11'
+  host.append(button)
+  button.onclick=()=>picker.click()
+  picker.onchange=async()=>{
+   const file=picker.files[0];if(!file)return
+   const html=await file.text()
+   if(!html.includes('JPA-X10-11-local')){button.textContent='请选择第 11 版样稿';return}
+   button.remove();picker.remove();mount.srcdoc=html
+  }
+ }
+ requestAnimationFrame(()=>mount.scrollIntoView({block:'nearest'}))
+})()
